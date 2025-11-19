@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dfb_crm - Gestion des Clients</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Titre principal -->
+        <h1 class="title-main">dfb_crm</h1>
+
+        <!-- Section Horizontale contenant les box -->
+        <section class="horizontal-section">
+            <!-- Ajouter un contact -->
+            <div class="card">
+                <h2>Ajouter un Contact</h2>
+                <form method="POST">
+                    <label for="nom">Nom :</label>
+                    <input type="text" name="nom" required><br>
+
+                    <label for="email">Email :</label>
+                    <input type="email" name="email" required><br>
+
+                    <label for="telephone">Téléphone :</label>
+                    <input type="text" name="telephone" required><br>
+
+                    <input type="submit" name="add_client" value="Ajouter Client">
+                </form>
+            </div>
+
+            <!-- Importer des contacts depuis Excel -->
+            <div class="card">
+                <h2>Importer des Contacts</h2>
+                <form method="POST" enctype="multipart/form-data">
+                    <label for="excel_file">Sélectionner un fichier Excel :</label>
+                    <input type="file" name="excel_file" accept=".xlsx, .xls" required><br>
+
+                    <input type="submit" name="import_contacts" value="Importer les Contacts">
+                </form>
+            </div>
+
+            <!-- Afficher le graphique des réponses -->
+            <div class="card chart-container">
+                <h2>Réponses aux Emails</h2>
+                <img src="data:image/png;base64,{{ graph_data }}" alt="Graphique des Réponses">
+            </div>
+        </section>
+
+        <!-- Liste des clients -->
+        <div class="table-container">
+            <h2>Clients enregistrés</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Répondu</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for client in clients %}
+                        <tr>
+                            <td>{{ client.id }}</td>
+                            <td>{{ client.nom }}</td>
+                            <td>{{ client.email }}</td>
+                            <td>{{ client.telephone }}</td>
+                            <td>{{ 'Oui' if client.repondu else 'Non' }}</td>
+                            <td>
+                                <a href="/delete/{{ client.id }}">Supprimer</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
